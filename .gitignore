@@ -1,0 +1,14 @@
+# IDE
+.idea/
+*.iml
+
+# Build
+target/
+
+# Credenciais e configs locais
+.env
+*.env
+application-local.properties
+
+# Sistema
+.DS_Store

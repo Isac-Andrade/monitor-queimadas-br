@@ -36,6 +36,7 @@ public class FocoController {
              LIMIT 500
             """;
 
+
         return jdbc.query(sql, (rs, linha) -> new FocoDto(
                 rs.getObject("id", UUID.class),
                 rs.getDouble("lat"),
@@ -46,6 +47,22 @@ public class FocoController {
                 rs.getString("estado"),
                 rs.getString("bioma"),
                 rs.getObject("frp", Double.class)
+        ));
+    }
+
+    @GetMapping("/por-estado")
+    public List<ContagemDto> porEstado() {
+        String sql = """
+            SELECT estado,
+                   COUNT(*) AS total
+              FROM foco_queimada
+             GROUP BY estado
+             ORDER BY total DESC
+            """;
+
+        return jdbc.query(sql, (rs, linha) -> new ContagemDto(
+                rs.getString("estado"),
+                rs.getLong("total")
         ));
     }
 }
